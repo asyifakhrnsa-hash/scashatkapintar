@@ -23,22 +23,18 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8',
+              500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81', 950: '#1e1b4b'
             },
             tosca: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
+              50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf',
+              500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a'
             }
+          },
+          boxShadow: {
+            '2xs': '0 1px 2px 0 rgb(15 23 42 / 0.04)',
+            soft: '0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -10px rgb(15 23 42 / 0.10)',
+            lift: '0 2px 4px rgb(15 23 42 / 0.04), 0 18px 36px -14px rgb(79 70 229 / 0.28)'
           }
         }
       }
@@ -113,13 +109,91 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+
+    /* ===== TAMPILAN BARU: bersih & modern ===== */
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body {
+      background:
+        radial-gradient(900px 420px at 92% -8%, rgba(99,102,241,.13), transparent 60%),
+        radial-gradient(800px 380px at -8% 4%, rgba(20,184,166,.11), transparent 60%),
+        #f8fafc;
+      background-attachment: fixed;
+    }
+    :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 10px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:not(:disabled), label { transition: background-color .16s, border-color .16s, color .16s, box-shadow .16s, transform .16s; }
+    button:not(:disabled):active { transform: scale(.985); }
+
+    /* Header */
+    .app-header { background: rgba(255,255,255,.82); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(226,232,240,.8); }
+    .brand-mark { width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 17px;
+      background: linear-gradient(135deg, #6366f1 0%, #4338ca 60%, #0d9488 140%); box-shadow: 0 6px 16px -6px rgba(79,70,229,.55); transition: transform .2s; }
+    .group:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+    .nav-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .95rem; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: #475569; white-space: nowrap; }
+    .nav-btn:hover { color: #0f172a; background: rgba(255,255,255,.75); }
+    .nav-btn.is-active { background: #fff; color: #4338ca; font-weight: 700; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 6px 14px -6px rgba(79,70,229,.35); }
+    .streak-chip { display: none; align-items: center; gap: .35rem; padding: .4rem .75rem; border-radius: 999px; background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    @media (min-width: 640px) { .streak-chip { display: inline-flex; } }
+    .icon-btn { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e2e8f0; color: #475569; }
+    .icon-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+    /* Navigasi bawah (HP) */
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around; gap: 2px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #e2e8f0; box-shadow: 0 -8px 24px -12px rgba(15,23,42,.15); }
+    @media (min-width: 768px) { .bottom-nav { display: none; } }
+    .nav-btn-mobile { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 5px; border-radius: 14px; font-size: 10.5px; font-weight: 600; color: #64748b; }
+    .nav-btn-mobile i { font-size: 17px; }
+    .nav-btn-mobile.is-active { color: #4338ca; background: #eef2ff; font-weight: 700; }
+
+    /* Hero & kartu kaca */
+    .hero { background: linear-gradient(135deg, #4338ca 0%, #4f46e5 45%, #0f766e 135%); box-shadow: 0 24px 48px -24px rgba(67,56,202,.55); }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(120deg, transparent 20%, #000 90%); -webkit-mask-image: linear-gradient(120deg, transparent 20%, #000 90%); opacity: .6; }
+    .hero-orb { position: absolute; border-radius: 9999px; filter: blur(50px); pointer-events: none; }
+    .hero-orb-1 { width: 280px; height: 280px; right: -60px; top: -80px; background: rgba(45,212,191,.45); }
+    .hero-orb-2 { width: 220px; height: 220px; left: 30%; bottom: -120px; background: rgba(129,140,248,.5); }
+    .glass-card { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+    /* Kartu mata pelajaran */
+    .subj-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 22px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.10); transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .subj-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,23,42,.04), 0 22px 40px -18px rgba(15,23,42,.22); border-color: #cbd5e1; }
+    .subj-icon { width: 48px; height: 48px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; }
+    .stat-tile { background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 14px; padding: 10px 12px; }
+    .stat-tile dt { font-size: 11px; font-weight: 600; color: #64748b; }
+    .stat-tile dd { margin-top: 2px; font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.15; }
+    .bar-track { height: 8px; border-radius: 999px; background: #eef2f6; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+
+    /* Segmented filter */
+    .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: #f1f5f9; border: 1px solid #e8edf3; }
+    .seg-btn { padding: .5rem .9rem; border-radius: 12px; font-size: .75rem; font-weight: 700; color: #475569; white-space: nowrap; }
+    .seg-btn:hover { color: #0f172a; background: rgba(255,255,255,.7); }
+    .seg-btn.is-active { background: #fff; color: #4338ca; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 4px 10px -4px rgba(79,70,229,.3); }
+    .seg-btn.seg-rose.is-active { color: #be123c; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 4px 10px -4px rgba(225,29,72,.3); }
+
+    /* Kartu materi */
+    .page-head { display: flex; flex-direction: column; gap: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -14px rgba(15,23,42,.10); }
+    @media (min-width: 1024px) { .page-head { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .mat-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 22px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -14px rgba(15,23,42,.10); transition: box-shadow .2s, border-color .2s, transform .2s; }
+    .mat-card:hover { box-shadow: 0 2px 4px rgba(15,23,42,.04), 0 20px 36px -18px rgba(15,23,42,.2); border-color: #cbd5e1; transform: translateY(-2px); }
+    .mat-concepts { border: 1px solid #eef2f6; border-radius: 16px; background: #fcfdff; overflow: hidden; }
+    .mat-concepts > li { display: flex; gap: 12px; padding: 12px 14px; font-size: .875rem; line-height: 1.65; color: #1e293b; }
+    .mat-concepts > li + li { border-top: 1px solid #eef2f6; }
+    .mat-dot { flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+
+    /* Latihan soal: sentuhan akhir */
+    #q-options-area > button:not(:disabled):hover, #q-options-area > label:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -10px rgba(79,70,229,.35); }
+    #q-prompt { letter-spacing: -.005em; }
+
+    @media (max-width: 640px) { .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; } .seg::-webkit-scrollbar { display: none; } .seg-btn { flex: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     /* ===== Penyesuaian tampilan HP ===== */
     img, video { max-width: 100%; }
     @media (max-width: 640px) {
       input, select, textarea { font-size: 16px !important; } /* cegah zoom otomatis di iPhone */
-      #toast-container { left: 12px; right: 12px; width: auto; max-width: none; top: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-      main { padding-left: 12px !important; padding-right: 12px !important; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important; }
-      #view-dashboard button[onclick^="startSubjectQuiz"], #view-dashboard button[onclick="navigateTo('materi')"] { width: 100%; justify-content: center; }
+      #toast-container { left: 12px; right: 12px; width: auto; max-width: none; top: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+      main { padding-left: 12px !important; padding-right: 12px !important; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+      
       #password-gate-overlay, #confirm-modal { overflow-y: auto; }
       #password-gate-overlay > div { margin: auto; }
       /* diagram lebar bisa digeser supaya tulisannya terbaca */
@@ -197,87 +271,44 @@
   </div>
 
   <!-- HEADER / NAVBAR UTAMA -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+  <header class="app-header sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Brand Logo -->
-        <button type="button" onclick="navigateTo('dashboard')" class="flex items-center gap-3 text-left group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-800 text-white flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-square-root-variable text-lg"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-lg tracking-tight text-slate-900">TKA<span class="text-brand-600">Pintar</span></span>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-tosca-100 text-tosca-700">MTK • IPA • ASPD</span>
-            </div>
-            <p class="text-[11px] text-slate-500 hidden sm:block">TKA MTK Paket A, IPA Kelas 9 &amp; Numerasi ASPD Gunungkidul (2023–2024)</p>
+      <div class="flex items-center justify-between gap-4 h-16 sm:h-[68px]">
+        <button type="button" onclick="navigateTo('dashboard')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+          <div class="brand-mark"><i class="fa-solid fa-square-root-variable"></i></div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-[17px] tracking-tight text-slate-900">TKA<span class="text-brand-600">Pintar</span></div>
+            <p class="text-[11px] font-medium text-slate-500 hidden xl:block">Belajar &amp; Try Out SMP Kelas 9</p>
           </div>
         </button>
 
-        <!-- Navigasi Desktop -->
-        <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60">
-          <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-house text-xs"></i> Dasbor
-          </button>
-          <button type="button" data-nav="materi" onclick="navigateTo('materi')" class="nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-book-open text-xs"></i> Bank Materi
-          </button>
-          <button type="button" data-nav="video" onclick="navigateTo('video')" class="nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-            <i class="fa-brands fa-youtube text-xs text-rose-500"></i> Video YouTube
-          </button>
-          <button type="button" data-nav="latihan" onclick="navigateTo('latihan')" class="nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-pen-to-square text-xs"></i> Latihan Soal
-          </button>
-          <button type="button" data-nav="guru" onclick="navigateTo('guru')" class="nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-chalkboard-user text-xs"></i> Mode Guru
-          </button>
+        <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-slate-100/80 border border-slate-200/70">
+          <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-btn"><i class="fa-solid fa-house text-xs"></i> Dasbor</button>
+          <button type="button" data-nav="materi" onclick="navigateTo('materi')" class="nav-btn"><i class="fa-solid fa-book-open text-xs"></i> Bank Materi</button>
+          <button type="button" data-nav="video" onclick="navigateTo('video')" class="nav-btn"><i class="fa-brands fa-youtube text-xs"></i> Video</button>
+          <button type="button" data-nav="latihan" onclick="navigateTo('latihan')" class="nav-btn"><i class="fa-solid fa-pen-to-square text-xs"></i> Latihan Soal</button>
+          <button type="button" data-nav="guru" onclick="navigateTo('guru')" class="nav-btn"><i class="fa-solid fa-chalkboard-user text-xs"></i> Mode Guru</button>
         </nav>
 
-        <!-- Profil Siswa Mini & Drive Link -->
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="streak-chip" id="header-streak-text">🔥 1 Hari Streak</span>
           <a href="https://drive.google.com/drive/folders/1av38BvImB6gzSneTBSqcn9LIYdvIf42_?usp=drive_link" target="_blank" rel="noopener noreferrer"
-             title="Buka Folder Bank Soal Google Drive Guru"
-             class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
-            <i class="fa-brands fa-google-drive text-amber-600"></i>
-            <span>Folder Guru</span>
+             title="Folder Google Drive Guru" aria-label="Folder Google Drive Guru" class="icon-btn hidden sm:inline-flex">
+            <i class="fa-brands fa-google-drive"></i>
           </a>
-          <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
-            <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center">
-              IX
-            </div>
-            <div class="hidden lg:block text-left">
-              <p class="text-xs font-bold text-slate-800 leading-none">Siswa Kelas 9</p>
-              <p class="text-[11px] text-tosca-600 font-semibold mt-0.5" id="header-streak-text">🔥 1 Hari Streak</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
-
-    <!-- Navigasi Mobile Bar -->
-    <div class="md:hidden border-t border-slate-100 bg-white px-1 py-1.5 flex justify-around overflow-x-auto">
-      <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-0.5 shrink-0">
-        <i class="fa-solid fa-house text-xs"></i>
-        <span>Beranda</span>
-      </button>
-      <button type="button" data-nav="materi" onclick="navigateTo('materi')" class="nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-0.5 shrink-0">
-        <i class="fa-solid fa-book-open text-xs"></i>
-        <span>Materi</span>
-      </button>
-      <button type="button" data-nav="video" onclick="navigateTo('video')" class="nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-0.5 shrink-0">
-        <i class="fa-brands fa-youtube text-xs"></i>
-        <span>Video YT</span>
-      </button>
-      <button type="button" data-nav="latihan" onclick="navigateTo('latihan')" class="nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-0.5 shrink-0">
-        <i class="fa-solid fa-pen-to-square text-xs"></i>
-        <span>Latihan</span>
-      </button>
-      <button type="button" data-nav="guru" onclick="navigateTo('guru')" class="nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-0.5 shrink-0">
-        <i class="fa-solid fa-chalkboard-user text-xs"></i>
-        <span>Guru</span>
-      </button>
-    </div>
   </header>
+
+  <!-- Navigasi bawah (HP) -->
+  <nav class="bottom-nav md:hidden" aria-label="Menu utama">
+    <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-btn-mobile"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
+    <button type="button" data-nav="materi" onclick="navigateTo('materi')" class="nav-btn-mobile"><i class="fa-solid fa-book-open"></i><span>Materi</span></button>
+    <button type="button" data-nav="video" onclick="navigateTo('video')" class="nav-btn-mobile"><i class="fa-brands fa-youtube"></i><span>Video</span></button>
+    <button type="button" data-nav="latihan" onclick="navigateTo('latihan')" class="nav-btn-mobile"><i class="fa-solid fa-pen-to-square"></i><span>Latihan</span></button>
+    <button type="button" data-nav="guru" onclick="navigateTo('guru')" class="nav-btn-mobile"><i class="fa-solid fa-chalkboard-user"></i><span>Guru</span></button>
+  </nav>
 
   <!-- KONTEN UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -285,290 +316,190 @@
     <!-- ========================================================= -->
     <!-- VIEW 1: DASBOR / BERANDA SISWA (MTK, IPA & NUMERASI ASPD) -->
     <!-- ========================================================= -->
-    <section id="view-dashboard" class="view-section space-y-6 animate-view">
-      <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-900 text-white p-6 sm:p-8 lg:p-10 shadow-lg shadow-brand-600/15">
-        <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold text-brand-50 mb-4 border border-white/20">
-            <i class="fa-solid fa-graduation-cap text-amber-300"></i>
-            <span>TKA SMP Kelas 9 • MTK Paket A, IPA &amp; Numerasi ASPD Gunungkidul (2023–2024)</span>
+    <section id="view-dashboard" class="view-section space-y-8 animate-view">
+      <!-- Hero -->
+      <div class="hero relative overflow-hidden rounded-[28px] text-white p-6 sm:p-10">
+        <div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div>
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold">
+              <i class="fa-solid fa-graduation-cap text-amber-300"></i> TKA SMP Kelas 9
+            </span>
+            <h1 class="mt-5 text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-0.012em] [word-spacing:.06em] leading-[1.12]">
+              Belajar lebih terarah,<br class="hidden sm:block"> latihan jadi lebih seru.
+            </h1>
+            <p class="mt-4 text-base text-indigo-100 leading-relaxed max-w-xl">
+              <strong class="text-white"><span id="hero-total-soal">90</span> soal interaktif</strong> Matematika, IPA, dan Numerasi ASPD, lengkap dengan bank materi, video, dan pembahasan langkah demi langkah.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button type="button" onclick="startSubjectQuiz('all', false)" class="flex-1 sm:flex-none justify-center px-6 py-3.5 rounded-2xl bg-white text-brand-800 hover:bg-brand-50 font-extrabold text-sm shadow-lg shadow-black/10 flex items-center gap-2">
+                <i class="fa-solid fa-play text-xs"></i> Mulai Latihan
+              </button>
+              <button type="button" onclick="navigateTo('materi')" class="flex-1 sm:flex-none justify-center px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-sm flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-xs"></i> Buka Bank Materi
+              </button>
+            </div>
           </div>
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-            Belajar &amp; Simulasi TKA Matematika, IPA dan Numerasi ASPD Kelas 9
-          </h1>
-          <p class="mt-3 text-sm sm:text-base text-brand-100 leading-relaxed">
-            Akses terpadu <strong>70 soal Matematika (30 Paket A Yogya + 40 PP TKA-1 Sleman)</strong>, <strong>10 soal IPA Kelas 9</strong>, dan <strong>10 soal Numerasi ASPD SMP/MTs</strong> (adaptasi naskah Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024) lengkap dengan Bank Materi, Video YouTube, dan pembahasan langkah demi langkah.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button type="button" onclick="startSubjectQuiz('Matematika', false)" class="px-5 py-3 rounded-xl bg-tosca-500 hover:bg-tosca-600 text-white font-bold text-sm shadow-md shadow-tosca-900/20 transition flex items-center gap-2">
-              <i class="fa-solid fa-calculator"></i> Mulai Latihan MTK
-            </button>
-            <button type="button" onclick="startSubjectQuiz('IPA', false)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm shadow-md transition flex items-center gap-2">
-              <i class="fa-solid fa-flask-vial"></i> Mulai Latihan IPA
-            </button>
-            <button type="button" onclick="startSubjectQuiz('Numerasi ASPD', false)" class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm shadow-md border border-indigo-300/40 transition flex items-center gap-2">
-              <i class="fa-solid fa-chart-line"></i> Mulai Latihan Numerasi ASPD
-            </button>
-            <button type="button" onclick="navigateTo('materi')" class="px-5 py-3 rounded-xl bg-white text-brand-800 hover:bg-brand-50 font-bold text-sm shadow-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-book-open text-brand-600"></i> Buka Bank Materi
-            </button>
+
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-bold">Progres belajarmu</p>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20">🔥 <span id="stat-streak">1</span> hari</span>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/15 p-3.5">
+                  <p class="text-[11px] font-semibold text-indigo-100">Total dijawab</p>
+                  <p class="mt-1 text-3xl font-extrabold leading-none" id="stat-total-answered">0</p>
+                </div>
+                <div class="rounded-2xl bg-white/15 p-3.5">
+                  <p class="text-[11px] font-semibold text-indigo-100">Skor gabungan</p>
+                  <p class="mt-1 text-3xl font-extrabold leading-none"><span id="stat-avg-score">0</span><span class="text-lg">%</span></p>
+                </div>
+              </div>
+              <div class="mt-5">
+                <div class="flex justify-between text-xs font-semibold text-indigo-50 mb-1.5">
+                  <span>Penguasaan (<span id="stat-bank-count">90</span> soal)</span>
+                  <span id="stat-all-mastery-pct">0%</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-white/20 overflow-hidden">
+                  <div id="stat-all-mastery-bar" class="bar-fill bg-gradient-to-r from-tosca-300 to-white" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="hidden lg:flex absolute right-8 bottom-0 top-0 items-center justify-center opacity-15 pointer-events-none">
-          <i class="fa-solid fa-atom text-[210px] text-white"></i>
         </div>
       </div>
 
-      <!-- Statistik Progres Belajar: Terpisah & Terintegrasi untuk MTK, IPA & Numerasi ASPD -->
-      <div class="space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Ringkasan Progres Belajar &amp; Penguasaan Materi</h2>
+      <!-- Pilih mata pelajaran -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Pilih mata pelajaran</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Mulai latihan atau baca ringkasan materinya dulu.</p>
+          </div>
           <a href="https://drive.google.com/drive/folders/1av38BvImB6gzSneTBSqcn9LIYdvIf42_?usp=drive_link" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 hover:text-brand-800 bg-brand-50 px-3.5 py-2 rounded-xl border border-brand-100 self-start">
-            <i class="fa-brands fa-google-drive"></i> Folder Google Drive Materi Guru <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+             class="inline-flex items-center gap-2 text-xs font-bold text-brand-700 hover:text-brand-900 self-start sm:self-auto">
+            <i class="fa-brands fa-google-drive"></i> Folder Drive materi guru <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <!-- Progres Matematika (MTK) -->
-          <div class="bg-white rounded-2xl p-5 border border-brand-200/80 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">
-                <i class="fa-solid fa-square-root-variable"></i> MTK Paket A
-              </span>
-              <span class="text-[11px] font-bold text-slate-500" id="stat-mtk-bank-label">30 Soal</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Dikerjakan</p>
-                <p class="text-xl font-extrabold text-slate-900 mt-0.5" id="stat-mtk-answered">0</p>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Skor Rata-Rata</p>
-                <p class="text-xl font-extrabold text-brand-700 mt-0.5"><span id="stat-mtk-avg">0</span>%</p>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-                <span>Penguasaan MTK</span>
-                <span id="stat-mtk-mastery-pct">0%</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                <div id="stat-mtk-mastery-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="subj-card">
+          <div class="flex items-start justify-between gap-3">
+            <span class="subj-icon bg-brand-100 text-brand-700"><i class="fa-solid fa-square-root-variable"></i></span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="stat-mtk-bank-label">0 Soal</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-slate-900">Matematika</h3>
+          <p class="mt-1.5 text-sm text-slate-500 leading-relaxed min-h-[4.3rem]">Paket A Yogya dan PP TKA-1 Sleman, lengkap dengan ilustrasi dan grafik.</p>
+
+          <dl class="mt-5 grid grid-cols-2 gap-2.5">
+            <div class="stat-tile"><dt>Dikerjakan</dt><dd id="stat-mtk-answered">0</dd></div>
+            <div class="stat-tile"><dt>Skor rata-rata</dt><dd class="text-brand-700"><span id="stat-mtk-avg">0</span>%</dd></div>
+          </dl>
+
+          <div class="mt-4">
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5"><span>Penguasaan</span><span id="stat-mtk-mastery-pct">0%</span></div>
+            <div class="bar-track"><div id="stat-mtk-mastery-bar" class="bar-fill bg-brand-600" style="width:0%"></div></div>
           </div>
 
-          <!-- Progres IPA Kelas 9 -->
-          <div class="bg-white rounded-2xl p-5 border border-tosca-200/90 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-tosca-800 bg-tosca-50 px-2.5 py-1 rounded-full">
-                <i class="fa-solid fa-microscope"></i> IPA Kelas 9
-              </span>
-              <span class="text-[11px] font-bold text-slate-500" id="stat-ipa-bank-label">10 Soal</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Dikerjakan</p>
-                <p class="text-xl font-extrabold text-slate-900 mt-0.5" id="stat-ipa-answered">0</p>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Skor Rata-Rata</p>
-                <p class="text-xl font-extrabold text-tosca-700 mt-0.5"><span id="stat-ipa-avg">0</span>%</p>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-                <span>Penguasaan IPA</span>
-                <span id="stat-ipa-mastery-pct">0%</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                <div id="stat-ipa-mastery-bar" class="h-full bg-tosca-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex gap-2">
+            <button type="button" onclick="startSubjectQuiz('Matematika', false)" class="flex-1 py-2.5 px-4 rounded-xl text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700">
+              <i class="fa-solid fa-play text-[11px]"></i> Mulai Latihan
+            </button>
+            <button type="button" onclick="navigateToMateriSubject('Matematika')" class="py-2.5 px-4 rounded-xl text-sm font-bold bg-brand-50 hover:bg-brand-100 text-brand-700">Materi</button>
+          </div>
+        </article>
+        <article class="subj-card">
+          <div class="flex items-start justify-between gap-3">
+            <span class="subj-icon bg-tosca-100 text-tosca-700"><i class="fa-solid fa-atom"></i></span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="stat-ipa-bank-label">0 Soal</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-slate-900">IPA Kelas 9</h3>
+          <p class="mt-1.5 text-sm text-slate-500 leading-relaxed min-h-[4.3rem]">Sistem koordinasi, reproduksi, pewarisan sifat, listrik, kemagnetan, dan massa jenis.</p>
+
+          <dl class="mt-5 grid grid-cols-2 gap-2.5">
+            <div class="stat-tile"><dt>Dikerjakan</dt><dd id="stat-ipa-answered">0</dd></div>
+            <div class="stat-tile"><dt>Skor rata-rata</dt><dd class="text-tosca-700"><span id="stat-ipa-avg">0</span>%</dd></div>
+          </dl>
+
+          <div class="mt-4">
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5"><span>Penguasaan</span><span id="stat-ipa-mastery-pct">0%</span></div>
+            <div class="bar-track"><div id="stat-ipa-mastery-bar" class="bar-fill bg-tosca-500" style="width:0%"></div></div>
           </div>
 
-          <!-- Progres Numerasi ASPD -->
-          <div class="bg-white rounded-2xl p-5 border border-indigo-200/90 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full">
-                <i class="fa-solid fa-chart-line"></i> Numerasi ASPD
-              </span>
-              <span class="text-[11px] font-bold text-slate-500" id="stat-aspd-bank-label">10 Soal</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Dikerjakan</p>
-                <p class="text-xl font-extrabold text-slate-900 mt-0.5" id="stat-aspd-answered">0</p>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Skor Rata-Rata</p>
-                <p class="text-xl font-extrabold text-indigo-700 mt-0.5"><span id="stat-aspd-avg">0</span>%</p>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-                <span>Penguasaan ASPD</span>
-                <span id="stat-aspd-mastery-pct">0%</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                <div id="stat-aspd-mastery-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex gap-2">
+            <button type="button" onclick="startSubjectQuiz('IPA', false)" class="flex-1 py-2.5 px-4 rounded-xl text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 bg-tosca-600 hover:bg-tosca-700">
+              <i class="fa-solid fa-play text-[11px]"></i> Mulai Latihan
+            </button>
+            <button type="button" onclick="navigateToMateriSubject('IPA')" class="py-2.5 px-4 rounded-xl text-sm font-bold bg-tosca-50 hover:bg-tosca-100 text-tosca-800">Materi</button>
+          </div>
+        </article>
+        <article class="subj-card">
+          <div class="flex items-start justify-between gap-3">
+            <span class="subj-icon bg-orange-100 text-orange-700"><i class="fa-solid fa-chart-line"></i></span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="stat-aspd-bank-label">0 Soal</span>
+          </div>
+          <h3 class="mt-4 text-lg font-extrabold text-slate-900">Numerasi ASPD</h3>
+          <p class="mt-1.5 text-sm text-slate-500 leading-relaxed min-h-[4.3rem]">KPK/FPB, bunga tunggal, fungsi kuadrat, tabung dan kesebangunan, serta rata-rata dan peluang.</p>
+
+          <dl class="mt-5 grid grid-cols-2 gap-2.5">
+            <div class="stat-tile"><dt>Dikerjakan</dt><dd id="stat-aspd-answered">0</dd></div>
+            <div class="stat-tile"><dt>Skor rata-rata</dt><dd class="text-orange-700"><span id="stat-aspd-avg">0</span>%</dd></div>
+          </dl>
+
+          <div class="mt-4">
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5"><span>Penguasaan</span><span id="stat-aspd-mastery-pct">0%</span></div>
+            <div class="bar-track"><div id="stat-aspd-mastery-bar" class="bar-fill bg-orange-500" style="width:0%"></div></div>
           </div>
 
-          <!-- Ringkasan Terintegrasi (Total & Streak) -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full">
-                <i class="fa-solid fa-layer-group"></i> Gabungan
-              </span>
-              <span class="text-xs font-bold text-amber-600">🔥 <span id="stat-streak">1</span> Hari</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Total Dijawab</p>
-                <p class="text-xl font-extrabold text-slate-900 mt-0.5" id="stat-total-answered">0</p>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50">
-                <p class="text-[11px] font-semibold text-slate-500">Skor Gabungan</p>
-                <p class="text-xl font-extrabold text-brand-700 mt-0.5"><span id="stat-avg-score">0</span>%</p>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-                <span>Penguasaan (<span id="stat-bank-count">50</span> Soal)</span>
-                <span id="stat-all-mastery-pct">0%</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                <div id="stat-all-mastery-bar" class="h-full bg-tosca-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex gap-2">
+            <button type="button" onclick="startSubjectQuiz('Numerasi ASPD', false)" class="flex-1 py-2.5 px-4 rounded-xl text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700">
+              <i class="fa-solid fa-play text-[11px]"></i> Mulai Latihan
+            </button>
+            <button type="button" onclick="navigateToMateriSubject('Numerasi ASPD')" class="py-2.5 px-4 rounded-xl text-sm font-bold bg-orange-50 hover:bg-orange-100 text-orange-800">Materi</button>
           </div>
+        </article>
         </div>
       </div>
 
-      <!-- 3 KARTU UTAMA: MATEMATIKA PAKET A, IPA KELAS 9 & NUMERASI ASPD -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Kartu Utama 1: Matematika (MTK) Paket A Kota Yogyakarta -->
-        <div class="bg-white rounded-3xl border border-brand-200/90 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl font-bold">
-                <i class="fa-solid fa-square-root-variable"></i>
-              </span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200/70">
-                Paket A Yogya
-              </span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Matematika (70 Soal: Yogya & Sleman)</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              30 soal lengkap dengan ilustrasi/grafik/denah/bangun geometri SVG, PG Tunggal, PG Kompleks MCMA, dan Tabel Benar/Salah.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-            <button type="button" onclick="startSubjectQuiz('Matematika', false)" class="flex-1 py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-play"></i> Latihan MTK
-            </button>
-            <button type="button" onclick="navigateToMateriSubject('Matematika')" class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">
-              Materi
-            </button>
-          </div>
-        </div>
-
-        <!-- Kartu Utama 2: IPA Kelas 9 (Kurikulum Merdeka) -->
-        <div class="bg-white rounded-3xl border border-tosca-200/90 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-tosca-100 text-tosca-700 flex items-center justify-center text-xl font-bold">
-                <i class="fa-solid fa-atom"></i>
-              </span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-tosca-50 text-tosca-800 border border-tosca-200/70">
-                IPA Kelas 9
-              </span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">IPA Kelas 9 (10 Soal Inti)</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Mencakup sistem koordinasi &amp; homeostasis, reproduksi, zat aditif/adiktif, pewarisan sifat &amp; bioteknologi, listrik, kemagnetan, dan massa jenis.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-            <button type="button" onclick="startSubjectQuiz('IPA', false)" class="flex-1 py-2.5 px-3 rounded-xl bg-tosca-600 hover:bg-tosca-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-play"></i> Latihan IPA
-            </button>
-            <button type="button" onclick="navigateToMateriSubject('IPA')" class="py-2.5 px-3 rounded-xl bg-tosca-50 hover:bg-tosca-100 text-tosca-800 text-xs font-bold transition">
-              Materi
-            </button>
-          </div>
-        </div>
-
-        <!-- Kartu Utama 3: Numerasi ASPD SMP/MTs (Gunungkidul 2023-2024) -->
-        <div class="bg-white rounded-3xl border border-indigo-200/90 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-bold">
-                <i class="fa-solid fa-chart-line"></i>
-              </span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200/70">
-                ASPD Gunungkidul
-              </span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Numerasi ASPD (10 Soal Adaptasi)</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Adaptasi naskah Tryout Numerasi ASPD SMP/MTs Kab. Gunungkidul (2023–2024): KPK/FPB, bunga tunggal/aritmetika sosial, gradien/fungsi kuadrat, tabung/kesebangunan, dan rata-rata/peluang.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-            <button type="button" onclick="startSubjectQuiz('Numerasi ASPD', false)" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-play"></i> Latihan ASPD
-            </button>
-            <button type="button" onclick="navigateToMateriSubject('Numerasi ASPD')" class="py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition">
-              Materi
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Panduan Tipe Soal TKA & Numerasi ASPD -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-circle-info text-brand-600"></i>
-          Format Soal Interaktif TKA Matematika, IPA &amp; Numerasi ASPD Kelas 9
-        </h3>
+      <!-- Format soal -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-soft">
+        <h3 class="text-base font-extrabold text-slate-900">Tiga format soal yang akan kamu temui</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-100 text-brand-700 mb-2">1. Pilihan Ganda Tunggal</span>
-            <p class="text-xs text-slate-600 leading-relaxed">Memilih <strong>satu</strong> jawaban paling tepat dari opsi A, B, C, atau D pada soal MTK Paket A, IPA, maupun Numerasi ASPD.</p>
+          <div class="flex gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <span class="mat-dot bg-brand-100 text-brand-700 !w-8 !h-8 !rounded-xl !text-sm">1</span>
+            <div><p class="text-sm font-bold text-slate-900">Pilihan Ganda</p><p class="text-xs text-slate-600 leading-relaxed mt-1">Pilih <strong>satu</strong> jawaban paling tepat dari opsi A sampai D.</p></div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-tosca-100 text-tosca-700 mb-2">2. Pilihan Ganda Kompleks / MCMA</span>
-            <p class="text-xs text-slate-600 leading-relaxed">Mencentang <strong>lebih dari satu</strong> pernyataan yang benar (seperti Soal MTK No. 3, 11, 13, 28, 29 dan analisis IPA/ASPD).</p>
+          <div class="flex gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <span class="mat-dot bg-tosca-100 text-tosca-700 !w-8 !h-8 !rounded-xl !text-sm">2</span>
+            <div><p class="text-sm font-bold text-slate-900">PG Kompleks (MCMA)</p><p class="text-xs text-slate-600 leading-relaxed mt-1">Centang <strong>semua</strong> pernyataan yang benar, bisa lebih dari satu.</p></div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 mb-2">3. Tabel Benar / Salah</span>
-            <p class="text-xs text-slate-600 leading-relaxed">Menentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap baris pernyataan (seperti Soal MTK No. 12, 14, 16, 17, 23 dan tabel konsep IPA).</p>
+          <div class="flex gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <span class="mat-dot bg-amber-100 text-amber-700 !w-8 !h-8 !rounded-xl !text-sm">3</span>
+            <div><p class="text-sm font-bold text-slate-900">Tabel Benar / Salah</p><p class="text-xs text-slate-600 leading-relaxed mt-1">Tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk tiap baris pernyataan.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
+        <!-- ========================================================= -->
     <!-- VIEW 2: BANK MATERI (MTK 13 + IPA 7 + NUMERASI ASPD 5)    -->
     <!-- ========================================================= -->
     <section id="view-materi" class="view-section hidden space-y-6 animate-view">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+      <div class="page-head">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-2">
-            <i class="fa-solid fa-book-bookmark"></i> Ringkasan Materi &amp; Rumus Cepat MTK, IPA &amp; Numerasi ASPD
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-2.5">
+            <i class="fa-solid fa-book-bookmark"></i> Ringkasan materi &amp; rumus cepat
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Bank Materi TKA &amp; Numerasi ASPD SMP Kelas 9</h2>
-          <p class="text-sm text-slate-500 mt-1">13 topik Matematika Paket A, 7 topik inti IPA Kelas 9, dan 5 ringkasan fokus Numerasi ASPD Gunungkidul (2023–2024).</p>
+          <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">Bank Materi</h2>
+          <p class="text-sm text-slate-500 mt-1 max-w-xl">13 topik Matematika, 7 topik inti IPA Kelas 9, dan 5 ringkasan fokus Numerasi ASPD.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="filterMateri('all')" data-materi-filter="all" class="materi-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white transition">Semua (25 Topik)</button>
-          <button type="button" onclick="filterMateri('Matematika')" data-materi-filter="Matematika" class="materi-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">MTK (13)</button>
-          <button type="button" onclick="filterMateri('IPA')" data-materi-filter="IPA" class="materi-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">IPA (7)</button>
-          <button type="button" onclick="filterMateri('Numerasi ASPD')" data-materi-filter="Numerasi ASPD" class="materi-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Numerasi ASPD (5)</button>
+        <div class="seg">
+          <button type="button" onclick="filterMateri('all')" data-materi-filter="all" class="materi-filter-btn seg-btn is-active">Semua (25 Topik)</button>
+          <button type="button" onclick="filterMateri('Matematika')" data-materi-filter="Matematika" class="materi-filter-btn seg-btn">MTK (13)</button>
+          <button type="button" onclick="filterMateri('IPA')" data-materi-filter="IPA" class="materi-filter-btn seg-btn">IPA (7)</button>
+          <button type="button" onclick="filterMateri('Numerasi ASPD')" data-materi-filter="Numerasi ASPD" class="materi-filter-btn seg-btn">Numerasi ASPD (5)</button>
         </div>
       </div>
 
@@ -582,18 +513,18 @@
     <!-- VIEW 3: GALERI VIDEO YOUTUBE (MATEMATIKA & IPA)           -->
     <!-- ========================================================= -->
     <section id="view-video" class="view-section hidden space-y-6 animate-view">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+      <div class="page-head">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-50 px-3 py-1 rounded-full mb-2">
-            <i class="fa-brands fa-youtube"></i> Video Pembelajaran TKA Matematika &amp; IPA Kelas 9
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-50 px-3 py-1 rounded-full mb-2.5">
+            <i class="fa-brands fa-youtube"></i> Video pembelajaran
           </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Galeri Video YouTube Terkurasi</h2>
-          <p class="text-sm text-slate-500 mt-1">Pembahasan &amp; prediksi TKA Matematika Mantappu Academy serta rangkuman IPA Kelas 9 Kurikulum Merdeka.</p>
+          <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900">Galeri Video YouTube</h2>
+          <p class="text-sm text-slate-500 mt-1 max-w-xl">Pembahasan dan prediksi TKA Matematika serta rangkuman IPA Kelas 9 Kurikulum Merdeka.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="filterVideo('all')" data-video-filter="all" class="video-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white transition">Semua (8)</button>
-          <button type="button" onclick="filterVideo('Matematika')" data-video-filter="Matematika" class="video-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Matematika (4)</button>
-          <button type="button" onclick="filterVideo('IPA')" data-video-filter="IPA" class="video-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">IPA (4)</button>
+        <div class="seg">
+          <button type="button" onclick="filterVideo('all')" data-video-filter="all" class="video-filter-btn seg-btn seg-rose is-active">Semua (8)</button>
+          <button type="button" onclick="filterVideo('Matematika')" data-video-filter="Matematika" class="video-filter-btn seg-btn seg-rose">Matematika</button>
+          <button type="button" onclick="filterVideo('IPA')" data-video-filter="IPA" class="video-filter-btn seg-btn seg-rose">IPA</button>
         </div>
       </div>
 
@@ -640,6 +571,23 @@
     <!-- VIEW 4: BANK LATIHAN & SIMULASI TRY OUT (MTK, IPA & ASPD)  -->
     <!-- ========================================================= -->
     <section id="view-latihan" class="view-section hidden space-y-5 animate-view">
+      <!-- Identitas Siswa (agar skor tercatat di guru) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label for="siswa-nama" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nama Siswa</label>
+            <input type="text" id="siswa-nama" maxlength="50" autocomplete="name" oninput="simpanIdentitas()" placeholder="Nama lengkap"
+                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <div>
+            <label for="siswa-kelas" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Kelas</label>
+            <input type="text" id="siswa-kelas" maxlength="10" oninput="simpanIdentitas()" placeholder="9A"
+                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-2 hidden sm:block"><i class="fa-solid fa-circle-info"></i> Isi nama dan kelas agar skormu terkirim ke guru saat menekan &ldquo;Selesai &amp; Nilai&rdquo;.</p>
+      </div>
+
       <!-- Bar Pengaturan & Filter Latihan -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -650,7 +598,7 @@
                 <option value="all">Semua (MTK 70 + IPA 10 + ASPD 10)</option>
                 <option value="Matematika">Matematika (70 Soal: Yogya & Sleman)</option>
                 <option value="IPA">IPA Kelas 9 (10 Soal)</option>
-                <option value="Numerasi ASPD">Numerasi ASPD Gunungkidul (10 Soal)</option>
+                <option value="Numerasi ASPD">Numerasi ASPD (10 Soal)</option>
               </select>
             </div>
             <div>
@@ -679,7 +627,7 @@
               <i class="fa-regular fa-clock animate-pulse"></i>
               <span id="timer-countdown">60:00</span>
             </div>
-            <button type="button" id="finish-quiz-btn" onclick="confirmFinishQuiz()" class="px-4 py-2.5 rounded-xl bg-tosca-600 hover:bg-tosca-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+            <button type="button" id="finish-quiz-btn" onclick="confirmFinishQuiz()" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-tosca-600 hover:bg-tosca-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
               <i class="fa-solid fa-flag-checkered"></i>
               <span>Selesai &amp; Nilai</span>
             </button>
@@ -720,6 +668,7 @@
         <div class="lg:col-span-8 space-y-4">
           <div id="question-card" class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-2xs">
             <!-- Header Soal -->
+            <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4"><div id="q-progress-bar" class="bar-fill bg-gradient-to-r from-brand-500 to-tosca-500" style="width:0%"></div></div>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-3 py-1 rounded-xl bg-brand-600 text-white font-bold text-xs" id="q-number-badge">Soal 1 / 50</span>
@@ -885,6 +834,51 @@
         </div>
       </div>
 
+      <div id="guru-hasil-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-extrabold text-slate-900"><i class="fa-solid fa-ranking-star text-brand-600 mr-1.5"></i> Hasil Latihan Siswa</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" data-fb-login class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Masuk dengan Google</button>
+            <span data-fb-status class="text-xs text-slate-600 break-all">Belum masuk</span>
+          </div>
+        </div>
+        <p id="hasil-pesan" class="text-xs font-semibold text-slate-500">Masuk dengan akun Google guru untuk melihat skor siswa.</p>
+        <div id="hasil-isi" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <select id="hasil-f-kelas" onchange="renderHasil()" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold"></select>
+            <select id="hasil-f-mapel" onchange="renderHasil()" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+              <option value="">Semua mapel</option>
+              <option value="Matematika">Matematika</option>
+              <option value="IPA">IPA</option>
+              <option value="Numerasi ASPD">Numerasi ASPD</option>
+              <option value="Semua">Gabungan (semua mapel)</option>
+            </select>
+            <input id="hasil-f-cari" oninput="renderHasil()" placeholder="Cari nama siswa..." class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+            <button type="button" onclick="eksporHasilCSV()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-file-csv"></i> Ekspor CSV
+            </button>
+          </div>
+          <p id="hasil-ringkas" class="text-xs font-bold text-slate-700"></p>
+          <div class="overflow-auto max-h-[480px] rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2 font-bold">Waktu</th>
+                  <th class="px-3 py-2 font-bold">Nama</th>
+                  <th class="px-3 py-2 font-bold">Kelas</th>
+                  <th class="px-3 py-2 font-bold">Mapel</th>
+                  <th class="px-3 py-2 font-bold">Topik</th>
+                  <th class="px-3 py-2 font-bold text-center">Skor</th>
+                  <th class="px-3 py-2 font-bold text-center">Benar/Total</th>
+                  <th class="px-3 py-2"></th>
+                </tr>
+              </thead>
+              <tbody id="hasil-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Form Tambah Soal Baru -->
         <form id="add-question-form" onsubmit="handleAddCustomQuestion(event)" class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs space-y-4">
@@ -982,8 +976,9 @@
         <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs flex flex-col max-h-[760px]">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100">
             <h3 class="text-base font-extrabold text-slate-900">Daftar Bank Soal (<span id="guru-total-list">50</span>)</h3>
-            <button type="button" onclick="confirmResetBankSoal()" class="text-xs font-bold text-rose-600 hover:underline">Reset Paket Bawaan</button>
+            <button type="button" onclick="confirmResetBankSoal()" class="text-xs font-bold text-rose-600 hover:underline">Reset / Unggah Paket Bawaan</button>
           </div>
+          <p id="soal-sumber" class="text-[11px] font-semibold mt-2 text-slate-500">Memuat soal dari Firebase...</p>
           <div id="guru-question-list" class="mt-4 space-y-2.5 overflow-y-auto pr-1 flex-1">
           </div>
         </div>
@@ -991,6 +986,10 @@
 
       <div id="guru-materi-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
         <h3 class="text-base font-extrabold text-slate-900">Tambah Materi ke Bank Materi</h3>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" data-fb-login class="px-4 py-3 rounded-xl bg-slate-800 text-white text-sm font-bold">Masuk dengan Google</button>
+          <span data-fb-status class="text-xs text-slate-600 break-all">Belum masuk</span>
+        </div>
         <form onsubmit="simpanMateri(event)" id="materi-form" class="space-y-3">
           <label class="block text-xs font-bold text-slate-700">Mata pelajaran
             <select id="m-subject" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option>Matematika</option><option>IPA</option><option>Numerasi ASPD</option></select></label>
@@ -1028,7 +1027,7 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200/80 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <p class="font-medium">© 2026 <strong class="text-slate-700">TKA Pintar SMP Kelas 9</strong> — Matematika Paket A, IPA Kurikulum Merdeka &amp; Numerasi ASPD Gunungkidul (2023–2024).</p>
+      <p class="font-medium">© 2026 <strong class="text-slate-700">TKA Pintar SMP Kelas 9</strong> — Matematika Paket A, IPA Kurikulum Merdeka &amp; Numerasi ASPD.</p>
       <div class="flex items-center gap-4">
         <a href="https://drive.google.com/drive/folders/1av38BvImB6gzSneTBSqcn9LIYdvIf42_?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-semibold">
           Folder Materi Google Drive
@@ -1047,7 +1046,7 @@
      * 1. BANK MATERI TERSTRUKTUR
      *    - 13 Topik Matematika Paket A Kota Yogyakarta
      *    - 7 Topik Inti IPA Kelas 9 Kurikulum Merdeka
-     *    - 5 Ringkasan Fokus Numerasi ASPD SMP/MTs (Gunungkidul 2023-2024)
+     *    - 5 Ringkasan Fokus Numerasi ASPD SMP/MTs
      */
     const STUDY_MATERIALS = [
       // --- 13 TOPIK MATEMATIKA (SESUAI 30 SOAL PAKET A KOTA YOGYAKARTA) ---
@@ -1334,12 +1333,12 @@
         topicFilter: 'Besaran, Suhu & Massa Jenis'
       },
 
-      // --- 5 RINGKASAN FOKUS NUMERASI ASPD SMP/MTs (GUNUNGKIDUL 2023-2024) ---
+      // --- 5 RINGKASAN FOKUS NUMERASI ASPD SMP/MTs ---
       {
         id: 'aspd-01-bilangan-perbandingan',
         subject: 'Numerasi ASPD',
-        badgeColor: 'bg-indigo-100 text-indigo-800',
-        soalRef: 'ASPD GK 23/24',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        soalRef: 'Numerasi ASPD',
         title: 'ASPD 1: KPK, FPB, Skala & Perbandingan',
         subtitle: 'Literasi numerasi pada pembagian sama rata, jadwal berulang, skala peta, dan perbandingan',
         formulas: [
@@ -1352,8 +1351,8 @@
       {
         id: 'aspd-02-aritmetika-spldv',
         subject: 'Numerasi ASPD',
-        badgeColor: 'bg-indigo-100 text-indigo-800',
-        soalRef: 'ASPD GK 23/24',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        soalRef: 'Numerasi ASPD',
         title: 'ASPD 2: Aritmetika Sosial & SPLDV',
         subtitle: 'Bunga tunggal tabungan, diskon bertingkat, serta sistem persamaan linear dua variabel',
         formulas: [
@@ -1366,8 +1365,8 @@
       {
         id: 'aspd-03-gradien-fungsi-kuadrat',
         subject: 'Numerasi ASPD',
-        badgeColor: 'bg-indigo-100 text-indigo-800',
-        soalRef: 'ASPD GK 23/24',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        soalRef: 'Numerasi ASPD',
         title: 'ASPD 3: Gradien Garis & Fungsi Kuadrat',
         subtitle: 'Kemiringan garis melalui dua titik dan titik puncak/sumbu simetri parabola',
         formulas: [
@@ -1380,8 +1379,8 @@
       {
         id: 'aspd-04-geometri-kesebangunan',
         subject: 'Numerasi ASPD',
-        badgeColor: 'bg-indigo-100 text-indigo-800',
-        soalRef: 'ASPD GK 23/24',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        soalRef: 'Numerasi ASPD',
         title: 'ASPD 4: Bangun Ruang, Kesebangunan & Translasi',
         subtitle: 'Volume tabung, foto/karton sebangun dengan sisa bingkai, dan pergeseran titik',
         formulas: [
@@ -1394,8 +1393,8 @@
       {
         id: 'aspd-05-statistika-peluang',
         subject: 'Numerasi ASPD',
-        badgeColor: 'bg-indigo-100 text-indigo-800',
-        soalRef: 'ASPD GK 23/24',
+        badgeColor: 'bg-orange-100 text-orange-800',
+        soalRef: 'Numerasi ASPD',
         title: 'ASPD 5: Median, Rata-Rata Susulan & Peluang',
         subtitle: 'Nilai tengah data terurut, rata-rata gabungan/susulan, dan peluang kejadian tunggal',
         formulas: [
@@ -1505,7 +1504,7 @@
      * 3. BANK SOAL:
      *    - 30 Soal Matematika Paket A Kota Yogyakarta (No. 1–30)
      *    - 10 Soal IPA Kelas 9 (No. 31–40)
-     *    - 10 Soal Numerasi ASPD SMP/MTs Gunungkidul 2023–2024 (No. 41–50)
+     *    - 10 Soal Numerasi ASPD SMP/MTs (No. 41–50)
      */
     const DEFAULT_QUESTIONS = [
       // ==================== SOAL MTK 1–30 ====================
@@ -2289,14 +2288,14 @@
         ]
       },
 
-      // ==================== SOAL NUMERASI ASPD GUNUNGKIDUL 2023–2024 (NO. 41–50) ====================
+      // ==================== SOAL NUMERASI ASPD (NO. 41–50) ====================
       {
         id: 'q-aspd-01',
         subject: 'Numerasi ASPD',
         number: 41,
         topic: 'Bilangan & Perbandingan ASPD',
         type: 'single',
-        stimulus: 'Bu Ratna memiliki <strong>48 apel</strong>, <strong>72 jeruk</strong>, dan <strong>96 salak</strong> yang akan dikemas ke dalam parsel dengan jumlah masing-masing buah sama banyak pada tiap parsel. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Bu Ratna memiliki <strong>48 apel</strong>, <strong>72 jeruk</strong>, dan <strong>96 salak</strong> yang akan dikemas ke dalam parsel dengan jumlah masing-masing buah sama banyak pada tiap parsel.',
         prompt: 'Jumlah parsel paling banyak yang dapat dibuat Bu Ratna adalah ....',
         options: ['12 parsel', '16 parsel', '24 parsel', '36 parsel'],
         answer: 2,
@@ -2312,7 +2311,7 @@
         number: 42,
         topic: 'Bilangan & Perbandingan ASPD',
         type: 'single',
-        stimulus: 'Jarak dua kota sebenarnya adalah <strong>90 km</strong>. Pada peta yang berskala <strong>1 : 1.500.000</strong>. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Jarak dua kota sebenarnya adalah <strong>90 km</strong>. Pada peta yang berskala <strong>1 : 1.500.000</strong>.',
         prompt: 'Jarak kedua kota tersebut pada peta adalah ....',
         options: ['4 cm', '6 cm', '9 cm', '15 cm'],
         answer: 1,
@@ -2327,7 +2326,7 @@
         number: 43,
         topic: 'Bilangan & Perbandingan ASPD',
         type: 'single',
-        stimulus: 'Persediaan pakan ternak cukup untuk <strong>24 ekor kambing</strong> selama <strong>15 hari</strong>. Jika <strong>6 ekor kambing</strong> dijual. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Persediaan pakan ternak cukup untuk <strong>24 ekor kambing</strong> selama <strong>15 hari</strong>. Jika <strong>6 ekor kambing</strong> dijual.',
         prompt: 'Persediaan pakan yang ada akan habis dalam waktu ....',
         options: ['12 hari', '18 hari', '20 hari', '25 hari'],
         answer: 2,
@@ -2342,7 +2341,7 @@
         number: 44,
         topic: 'Aritmetika Sosial & SPLDV ASPD',
         type: 'single',
-        stimulus: 'Rina menabung di bank sebesar <strong>Rp2.400.000,00</strong> dengan bunga tunggal <strong>9% per tahun</strong>. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Rina menabung di bank sebesar <strong>Rp2.400.000,00</strong> dengan bunga tunggal <strong>9% per tahun</strong>.',
         prompt: 'Besar bunga yang diperoleh Rina setelah menabung selama <strong>8 bulan</strong> adalah ....',
         options: ['Rp144.000,00', 'Rp162.000,00', 'Rp192.000,00', 'Rp216.000,00'],
         answer: 0,
@@ -2357,7 +2356,7 @@
         number: 45,
         topic: 'Aritmetika Sosial & SPLDV ASPD',
         type: 'single',
-        stimulus: 'Harga 3 buku tulis dan 2 pulpen = <strong>Rp21.000,00</strong>. Harga 2 buku tulis dan 3 pulpen = <strong>Rp19.000,00</strong>. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Harga 3 buku tulis dan 2 pulpen = <strong>Rp21.000,00</strong>. Harga 2 buku tulis dan 3 pulpen = <strong>Rp19.000,00</strong>.',
         prompt: 'Harga <strong>1 buku tulis dan 1 pulpen</strong> adalah ....',
         options: ['Rp7.500,00', 'Rp8.000,00', 'Rp8.500,00', 'Rp9.000,00'],
         answer: 1,
@@ -2372,7 +2371,7 @@
         number: 46,
         topic: 'Gradien & Fungsi Kuadrat ASPD',
         type: 'single',
-        stimulus: 'Sebuah garis lurus melalui titik <span class="math-expr">A(2, 5)</span> dan <span class="math-expr">B(6, 13)</span>. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Sebuah garis lurus melalui titik <span class="math-expr">A(2, 5)</span> dan <span class="math-expr">B(6, 13)</span>.',
         prompt: 'Gradien garis AB tersebut adalah ....',
         options: ['<span class="math-expr"><span class="frac"><span>1</span><span>2</span></span></span>', '2', '3', '4'],
         answer: 1,
@@ -2386,7 +2385,7 @@
         number: 47,
         topic: 'Gradien & Fungsi Kuadrat ASPD',
         type: 'single',
-        stimulus: 'Diketahui fungsi kuadrat <span class="math-expr">f(x) = x<sup>2</sup> − 6x + 5</span>. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Diketahui fungsi kuadrat <span class="math-expr">f(x) = x<sup>2</sup> − 6x + 5</span>.',
         prompt: 'Koordinat titik balik (puncak) dari fungsi kuadrat tersebut adalah ....',
         options: ['(3, −4)', '(−3, −4)', '(3, 4)', '(6, 5)'],
         answer: 0,
@@ -2401,7 +2400,7 @@
         number: 48,
         topic: 'Geometri & Kesebangunan ASPD',
         type: 'single',
-        stimulus: 'Sebuah wadah berbentuk tabung memiliki jari-jari alas <strong>7 cm</strong> dan tinggi <strong>20 cm</strong> (<span class="math-expr">π = <span class="frac"><span>22</span><span>7</span></span></span>). (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Sebuah wadah berbentuk tabung memiliki jari-jari alas <strong>7 cm</strong> dan tinggi <strong>20 cm</strong> (<span class="math-expr">π = <span class="frac"><span>22</span><span>7</span></span></span>).',
         prompt: 'Volume air yang dapat ditampung penuh di dalam wadah tersebut adalah ....',
         options: ['1.540 cm³', '2.310 cm³', '3.080 cm³', '6.160 cm³'],
         answer: 2,
@@ -2415,7 +2414,7 @@
         number: 49,
         topic: 'Statistika & Peluang ASPD',
         type: 'single',
-        stimulus: 'Rata-rata nilai dari <strong>7 siswa</strong> adalah <strong>78</strong>. Setelah ditambah nilai <strong>1 siswa susulan</strong>, rata-ratanya menjadi <strong>79</strong>. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Rata-rata nilai dari <strong>7 siswa</strong> adalah <strong>78</strong>. Setelah ditambah nilai <strong>1 siswa susulan</strong>, rata-ratanya menjadi <strong>79</strong>.',
         prompt: 'Nilai siswa susulan tersebut adalah ....',
         options: ['80', '84', '86', '88'],
         answer: 2,
@@ -2430,7 +2429,7 @@
         number: 50,
         topic: 'Statistika & Peluang ASPD',
         type: 'single',
-        stimulus: 'Dalam sebuah kotak terdapat <strong>5 bola merah</strong>, <strong>4 bola biru</strong>, dan <strong>3 bola kuning</strong>. Diambil satu bola secara acak. (Adaptasi Tryout Numerasi ASPD Kab. Gunungkidul 2023/2024)',
+        stimulus: 'Dalam sebuah kotak terdapat <strong>5 bola merah</strong>, <strong>4 bola biru</strong>, dan <strong>3 bola kuning</strong>. Diambil satu bola secara acak.',
         prompt: 'Peluang terambil bola berwarna biru adalah ....',
         options: [
           '<span class="math-expr"><span class="frac"><span>1</span><span>4</span></span></span>',
@@ -3673,18 +3672,10 @@
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
         const isActive = btn.dataset.nav === viewName;
-        btn.className = isActive
-          ? 'nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-bold bg-white text-brand-700 shadow-2xs transition flex items-center gap-1.5'
-          : 'nav-btn px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
-      });
-
-      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-        const isActive = btn.dataset.nav === viewName;
-        btn.className = isActive
-          ? 'nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-bold bg-brand-50 text-brand-700 flex flex-col items-center gap-0.5 shrink-0'
-          : 'nav-btn-mobile flex-1 py-1.5 px-1 rounded-xl text-[11px] font-semibold text-slate-500 flex flex-col items-center gap-0.5 shrink-0';
+        btn.classList.toggle('is-active', isActive);
+        if (isActive) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
       });
 
       if (viewName === 'dashboard') {
@@ -3747,6 +3738,8 @@
       document.getElementById('stat-aspd-mastery-bar').style.width = `${aspdMastery}%`;
 
       document.getElementById('stat-bank-count').textContent = allQuestions.length;
+      const heroTotal = document.getElementById('hero-total-soal');
+      if (heroTotal) heroTotal.textContent = allQuestions.length;
       document.getElementById('stat-total-answered').textContent = userStats.totalAnswered;
       document.getElementById('stat-avg-score').textContent = allAvg;
       document.getElementById('stat-all-mastery-pct').textContent = `${allMastery}%`;
@@ -3765,38 +3758,33 @@
         ? STUDY_MATERIALS
         : STUDY_MATERIALS.filter(m => m.subject === subjectFilter);
 
+      const dotColor = { 'Matematika': 'bg-brand-100 text-brand-700', 'IPA': 'bg-tosca-100 text-tosca-700', 'Numerasi ASPD': 'bg-orange-100 text-orange-700' };
       grid.innerHTML = items.map(item => `
-        <article class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold px-3 py-1 rounded-full ${item.badgeColor}">${item.subject}</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${item.soalRef}</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">${item.subtitle}</p>
-            ${item.image ? `<img src="${item.image}" alt="Gambar ${item.title}" class="mt-3 w-full h-auto rounded-xl border border-slate-200">` : ''}
+        <article class="mat-card">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <span class="text-xs font-bold px-3 py-1 rounded-full ${item.badgeColor}">${item.subject}</span>
+            ${item.soalRef && item.soalRef !== item.subject ? `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">${item.soalRef}</span>` : ''}
+          </div>
+          <h3 class="text-lg font-extrabold tracking-tight text-slate-900 leading-snug">${item.title}</h3>
+          <p class="text-sm text-slate-500 mt-1 leading-relaxed">${item.subtitle}</p>
+          ${item.image ? `<img src="${item.image}" alt="Gambar ${item.title}" class="mt-3 w-full h-auto rounded-2xl border border-slate-200">` : ''}
 
-            <div class="mt-4 space-y-2">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Konsep Inti &amp; Rumus Cepat:</p>
-              <ul class="space-y-2">
-                ${item.formulas.map(f => `
-                  <li class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-800 leading-relaxed">
-                    ${f}
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
+          <p class="mt-5 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Konsep inti &amp; rumus cepat</p>
+          <ul class="mat-concepts">
+            ${item.formulas.map((f, n) => `
+              <li><span class="mat-dot ${dotColor[item.subject] || 'bg-slate-100 text-slate-600'}">${n + 1}</span><div class="min-w-0 flex-1">${f}</div></li>
+            `).join('')}
+          </ul>
 
-            <div ${item.example ? '' : 'hidden'} class="mt-4 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-amber-950 leading-relaxed">
-              <i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i>${item.example}
-            </div>
+          <div ${item.example ? '' : 'hidden'} class="mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200/70 text-sm text-amber-950 leading-relaxed">
+            <i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i>${item.example}
           </div>
 
-          <div class="mt-5 pt-4 border-t border-slate-100 flex justify-end">
-            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Buka Lampiran</a>` : ''}
+          <div class="mt-auto pt-5 flex items-center justify-end gap-2">
+            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Buka Lampiran</a>` : ''}
             <button ${item.custom ? 'hidden' : ''} type="button" onclick="practiceSpecificTopic('${item.subject}', '${item.topicFilter}')"
-                    class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition flex items-center gap-2">
-              <span>Latih Topik Ini</span> <i class="fa-solid fa-arrow-right"></i>
+                    class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm flex items-center gap-2">
+              <span>Latih Topik Ini</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
           </div>
         </article>
@@ -3806,9 +3794,7 @@
     function filterMateri(subject) {
       document.querySelectorAll('.materi-filter-btn').forEach(btn => {
         const active = btn.dataset.materiFilter === subject;
-        btn.className = active
-          ? 'materi-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white transition'
-          : 'materi-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.classList.toggle('is-active', active);
       });
       renderMateriCards(subject);
     }
@@ -3885,9 +3871,7 @@
     function filterVideo(subject) {
       document.querySelectorAll('.video-filter-btn').forEach(btn => {
         const active = btn.dataset.videoFilter === subject;
-        btn.className = active
-          ? 'video-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white transition'
-          : 'video-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.classList.toggle('is-active', active);
       });
       renderVideoGallery(subject);
     }
@@ -4048,6 +4032,8 @@
       const originalNum = q.number ? `No. ${q.number} • ` : '';
       document.getElementById('q-number-badge').textContent = `${originalNum}Soal ${currentIndex + 1} / ${filteredQuestions.length}`;
       document.getElementById('q-subject-badge').textContent = q.subject || 'Matematika';
+      const pbar = document.getElementById('q-progress-bar');
+      if (pbar) pbar.style.width = ((currentIndex + 1) / filteredQuestions.length * 100) + '%';
       document.getElementById('q-topic-badge').textContent = q.topic;
       document.getElementById('q-type-badge').textContent = typeNames[q.type] || 'Soal TKA';
 
@@ -4363,6 +4349,14 @@
         showToast('Sesi latihan ini sudah dinilai. Klik tombol Ulangi untuk memulai sesi baru.', 'info');
         return;
       }
+      const idSiswa = ambilIdentitas();
+      if (!idSiswa.nama || !idSiswa.kelas) {
+        showToast('Isi nama dan kelas dulu agar skormu tercatat di guru.', 'warning');
+        const kolom = document.getElementById(idSiswa.nama ? 'siswa-kelas' : 'siswa-nama');
+        kolom.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        kolom.focus();
+        return;
+      }
       const unanswered = filteredQuestions.filter(q => !isQuestionAnswered(q)).length;
       const extraMsg = unanswered > 0
         ? `Masih ada ${unanswered} soal yang belum terjawab. `
@@ -4412,6 +4406,7 @@
       renderCurrentQuestion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`Penilaian selesai! Skor akhir kamu: ${score}`, 'success');
+      kirimHasil(score, correctCount, total);
     }
 
     /**
@@ -4458,7 +4453,7 @@
       }
     }
 
-    function handleAddCustomQuestion(e) {
+    async function handleAddCustomQuestion(e) {
       e.preventDefault();
       const subject = document.getElementById('new-q-subject').value;
       const topic = document.getElementById('new-q-topic').value.trim();
@@ -4520,11 +4515,16 @@ ${imageBlockHtml}` : imageBlockHtml;
         }));
       }
 
-      allQuestions.push(newQ);
-      saveQuestionsToStorage();
-      renderGuruQuestionList();
-      updateDashboardUI();
-      populateTopicFilter(document.getElementById('filter-subject').value);
+      newQ.urut = soalOnlineKosong
+        ? DEFAULT_QUESTIONS.length
+        : Math.max(-1, ...allQuestions.map(q => (typeof q.urut === 'number' ? q.urut : -1))) + 1;
+      if (JSON.stringify(newQ).length > 900000) {
+        showToast('Soal terlalu besar (biasanya karena gambar). Pakai gambar yang lebih kecil.', 'error');
+        return;
+      }
+      // Jika Firebase masih kosong, soal bawaan ikut diunggah supaya tidak hilang
+      const daftarTulis = soalOnlineKosong ? seedBawaan().concat(newQ) : [newQ];
+      if (!await kirimSoal(() => window.fb.tulisSoal(daftarTulis))) return;
 
       e.target.reset();
       clearNewQuestionImage();
@@ -4542,7 +4542,7 @@ ${imageBlockHtml}` : imageBlockHtml;
         if (q.subject === 'IPA') {
           subjBadge = 'bg-tosca-100 text-tosca-800 border-tosca-200';
         } else if (q.subject === 'Numerasi ASPD') {
-          subjBadge = 'bg-indigo-100 text-indigo-800 border-indigo-200';
+          subjBadge = 'bg-orange-100 text-orange-800 border-orange-200';
         }
 
         return `
@@ -4565,39 +4565,31 @@ ${imageBlockHtml}` : imageBlockHtml;
     }
 
     function deleteQuestionById(id) {
+      if (soalOnlineKosong) {
+        showToast('Soal bawaan belum ada di Firebase. Klik "Reset / Unggah Paket Bawaan" dulu.', 'warning');
+        return;
+      }
       if (allQuestions.length <= 1) {
         showToast('Minimal harus tersisa 1 soal di Bank Soal!', 'warning');
         return;
       }
       showConfirmModal({
         title: 'Hapus Soal Ini?',
-        message: 'Soal yang dihapus akan dikeluarkan dari daftar Bank Soal di browser ini.',
+        message: 'Soal akan dihapus dari Firebase dan hilang untuk semua siswa.',
         okText: 'Hapus',
-        onConfirm: () => {
-          allQuestions = allQuestions.filter(q => q.id !== id);
-          saveQuestionsToStorage();
-          renderGuruQuestionList();
-          updateDashboardUI();
-          populateTopicFilter(document.getElementById('filter-subject').value);
-          applyQuizFilter(false);
-          showToast('Soal berhasil dihapus.', 'info');
+        onConfirm: async () => {
+          if (await kirimSoal(() => window.fb.hapusSoal(id))) showToast('Soal berhasil dihapus.', 'info');
         }
       });
     }
 
     function confirmResetBankSoal() {
       showConfirmModal({
-        title: 'Reset ke Bank Soal Bawaan (MTK + IPA + ASPD)?',
-        message: 'Bank soal akan dikembalikan ke 70 soal Matematika (30 Paket A Yogya + 40 PP TKA-1 Sleman), 10 soal IPA Kelas 9, dan 10 soal Numerasi ASPD Gunungkidul (2023–2024).',
-        okText: 'Reset Bawaan',
-        onConfirm: () => {
-          allQuestions = [...DEFAULT_QUESTIONS];
-          saveQuestionsToStorage();
-          renderGuruQuestionList();
-          updateDashboardUI();
-          populateTopicFilter(document.getElementById('filter-subject').value);
-          applyQuizFilter(false);
-          showToast('Bank soal dikembalikan ke paket bawaan MTK, IPA & Numerasi ASPD.', 'success');
+        title: 'Reset / Unggah Bank Soal Bawaan ke Firebase?',
+        message: 'Seluruh soal di Firebase akan DIGANTI dengan paket bawaan: 70 soal Matematika (30 Paket A Yogya + 40 PP TKA-1 Sleman), 10 soal IPA Kelas 9, dan 10 soal Numerasi ASPD. Soal tambahan buatanmu akan terhapus.',
+        okText: 'Ya, Ganti',
+        onConfirm: async () => {
+          if (await kirimSoal(() => window.fb.gantiSoal(seedBawaan()))) showToast('Bank soal bawaan sudah tersimpan di Firebase.', 'success');
         }
       });
     }
@@ -4624,14 +4616,21 @@ ${imageBlockHtml}` : imageBlockHtml;
           if (!Array.isArray(imported) || imported.length === 0) {
             throw new Error('Format JSON tidak valid.');
           }
-          allQuestions = imported;
-          saveQuestionsToStorage();
-          renderGuruQuestionList();
-          updateDashboardUI();
-          document.getElementById('filter-subject').value = 'all';
-          populateTopicFilter('all');
-          applyQuizFilter(false);
-          showToast(`Berhasil mengimpor ${imported.length} soal ke Bank Soal!`, 'success');
+          const daftar = imported.map((q, i) => {
+            if (!q || typeof q !== 'object' || !q.subject || !q.topic || !q.prompt) throw new Error('Soal ke-' + (i + 1) + ' tidak lengkap.');
+            return { ...q, id: String(q.id || ('imp-' + Date.now() + '-' + i)).replace(/\//g, '-'), urut: i };
+          });
+          if (new Set(daftar.map(q => q.id)).size !== daftar.length) throw new Error('ID soal ada yang kembar.');
+          showConfirmModal({
+            title: 'Impor ' + daftar.length + ' soal?',
+            message: 'Seluruh bank soal di Firebase akan DIGANTI dengan isi file ini dan berlaku untuk semua siswa.',
+            okText: 'Ya, Impor',
+            onConfirm: async () => {
+              if (!await kirimSoal(() => window.fb.gantiSoal(daftar))) return;
+              document.getElementById('filter-subject').value = 'all';
+              showToast(`Berhasil mengimpor ${daftar.length} soal ke Bank Soal!`, 'success');
+            }
+          });
         } catch (err) {
           showToast('Gagal mengimpor file JSON: pastikan struktur soal valid.', 'error');
         }
@@ -4642,27 +4641,21 @@ ${imageBlockHtml}` : imageBlockHtml;
   </script>
   <script type="application/json" id="materi-publik">[]</script>
   <script>
-    // Tempel URL Web App Google Apps Script (berakhiran /exec) di antara tanda kutip:
-    const URL_SERVER = 'https://script.google.com/macros/s/AKfycbzT1qjCQvWFwHZoYxWBHX5ihnYdmBF8hIkReY4W2ftM0-fBaJJLykfGJ1umdwdRNOCR/exec';
+    const URL_SERVER = true; // materi disimpan online (Firebase)
     const KUNCI_MATERI = 'tka_materi_guru';
 
     async function kirimServer(isi) {
-      showToast('Mengirim ke server...', 'info');
+      if (!window.fb) { showToast('Firebase belum termuat. Cek internet lalu refresh.', 'error'); return false; }
+      showToast('Mengirim...', 'info');
       try {
-        const r = await fetch(URL_SERVER, { method: 'POST', body: JSON.stringify(isi) });
-        const h = await r.json();
-        if (!h.ok) { showToast(h.pesan || 'Server menolak.', 'error'); return false; }
-        materiGuru = h.materi; tulisMateri(); pasangMateri();
+        if (isi.aksi === 'hapus') await window.fb.hapus(isi.id); else await window.fb.simpan(isi.data);
         return true;
-      } catch (e) { showToast('Gagal terhubung ke server. Cek internet dan URL.', 'error'); return false; }
+      } catch (e) {
+        showToast(e.code === 'permission-denied' ? 'Ditolak: masuk dengan akun Google guru dulu.' : 'Gagal: ' + (e.code || e.message), 'error');
+        return false;
+      }
     }
 
-    async function ambilServer() {
-      try {
-        const h = await (await fetch(URL_SERVER)).json();
-        if (h.ok) { materiGuru = h.materi; tulisMateri(); pasangMateri(); }
-      } catch (e) { showToast('Materi terbaru belum bisa dimuat.', 'error'); }
-    }
     const JUMLAH_BAWAAN = STUDY_MATERIALS.length;
     let materiGuru = [], idEdit = null, gambarMateri = '';
 
@@ -4696,7 +4689,7 @@ ${imageBlockHtml}` : imageBlockHtml;
     function pasangMateri() {
       STUDY_MATERIALS.length = JUMLAH_BAWAAN;
       materiGuru.forEach(m => STUDY_MATERIALS.push({
-        id: m.id, subject: m.subject, badgeColor: 'bg-amber-100 text-amber-800', soalRef: 'Materi Guru',
+        id: m.id, subject: m.subject, badgeColor: 'bg-slate-100 text-slate-700', soalRef: 'Materi Guru',
         title: aman(m.title), subtitle: aman(m.subtitle),
         formulas: m.formulas.map(aman),
         example: m.example ? aman(m.example).replace(/\n/g, '<br>') : '',
@@ -4783,9 +4776,260 @@ ${imageBlockHtml}` : imageBlockHtml;
       pasangMateri();
       if (URL_SERVER) {
         document.getElementById('materi-manual').hidden = true;
-        ambilServer();
       }
     });
+  </script>
+  <script>
+    /* ===== SOAL ONLINE (Firestore) & HASIL SISWA ===== */
+    let soalOnlineKosong = false;
+    let semuaHasil = [];
+    const KUNCI_SISWA = 'tka_siswa_identitas';
+
+    const seedBawaan = () => DEFAULT_QUESTIONS.map((q, i) => ({ ...q, urut: i }));
+    const nilai = id => document.getElementById(id).value;
+
+    async function kirimSoal(aksi) {
+      if (!window.fb) { showToast('Firebase belum termuat. Cek internet lalu refresh.', 'error'); return false; }
+      try { await aksi(); return true; }
+      catch (e) {
+        showToast(e.code === 'permission-denied'
+          ? 'Ditolak: masuk dengan akun Google guru dulu (tombol "Masuk dengan Google" di panel Hasil Latihan Siswa).'
+          : 'Gagal: ' + (e.code || e.message), 'error');
+        return false;
+      }
+    }
+
+    function setSumberSoal(teks, warna) {
+      const el = document.getElementById('soal-sumber');
+      if (!el) return;
+      el.textContent = teks;
+      el.className = 'text-[11px] font-semibold mt-2 ' + warna;
+    }
+
+    function terapkanSoalOnline(list) {
+      soalOnlineKosong = list.length === 0;
+      const sumber = soalOnlineKosong
+        ? DEFAULT_QUESTIONS
+        : list.slice().sort((a, b) => (a.urut ?? 1e9) - (b.urut ?? 1e9) || String(a.id).localeCompare(String(b.id)));
+      allQuestions = sumber.map(q => ({ ...q }));
+      saveQuestionsToStorage();
+      if (soalOnlineKosong) setSumberSoal('Firebase belum berisi soal, sementara memakai soal bawaan. Klik "Reset / Unggah Paket Bawaan" untuk menyimpannya ke Firebase.', 'text-amber-700');
+      else setSumberSoal('Tersimpan di Firebase • ' + list.length + ' soal • tampil untuk semua siswa', 'text-tosca-700');
+
+      const topikSel = document.getElementById('filter-topic');
+      const topikLama = topikSel.value;
+      populateTopicFilter(document.getElementById('filter-subject').value);
+      if ([...topikSel.options].some(o => o.value === topikLama)) topikSel.value = topikLama;
+      renderGuruQuestionList();
+      updateDashboardUI();
+      // jangan ganggu siswa yang sedang mengerjakan
+      if (!isQuizSubmitted && Object.keys(userAnswers).length === 0) applyQuizFilter(false);
+    }
+
+    function soalGagal(kode) {
+      setSumberSoal('Soal online gagal dimuat (' + kode + '). Memakai salinan di perangkat ini.', 'text-rose-600');
+    }
+
+    /* --- Identitas siswa --- */
+    function ambilIdentitas() {
+      return {
+        nama: nilai('siswa-nama').trim().replace(/\s+/g, ' ').slice(0, 50),
+        kelas: nilai('siswa-kelas').trim().toUpperCase().slice(0, 10)
+      };
+    }
+    function simpanIdentitas() {
+      try { localStorage.setItem(KUNCI_SISWA, JSON.stringify({ nama: nilai('siswa-nama'), kelas: nilai('siswa-kelas') })); } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const d = JSON.parse(localStorage.getItem(KUNCI_SISWA) || '{}');
+        document.getElementById('siswa-nama').value = d.nama || '';
+        document.getElementById('siswa-kelas').value = d.kelas || '';
+      } catch (e) {}
+    });
+
+    async function kirimHasil(skor, benar, total) {
+      const { nama, kelas } = ambilIdentitas();
+      if (!nama || !kelas) { showToast('Skor belum tercatat ke guru: isi nama dan kelas, lalu ulangi sesi.', 'warning'); return; }
+      if (!window.fb) { showToast('Skor belum terkirim: Firebase belum termuat.', 'error'); return; }
+      const kosong = filteredQuestions.filter(q => !isQuestionAnswered(q)).length;
+      const mapel = nilai('filter-subject'), topik = nilai('filter-topic');
+      try {
+        await window.fb.simpanHasil({
+          nama, kelas,
+          mapel: mapel === 'all' ? 'Semua' : mapel,
+          topik: topik === 'all' ? 'Semua topik' : topik.slice(0, 100),
+          skor, benar, salah: total - benar - kosong, kosong, total,
+          timer: !!isTimerEnabled
+        });
+        showToast('Skormu sudah terkirim ke guru.', 'success');
+      } catch (e) {
+        showToast('Skor gagal terkirim: ' + (e.code || e.message), 'error');
+      }
+    }
+
+    /* --- Tampilan hasil di Mode Guru --- */
+    function tampilPesanHasil(teks) {
+      semuaHasil = [];
+      document.getElementById('hasil-pesan').textContent = teks;
+      document.getElementById('hasil-pesan').classList.remove('hidden');
+      document.getElementById('hasil-isi').classList.add('hidden');
+    }
+    function hasilBelumLogin() { tampilPesanHasil('Masuk dengan akun Google guru untuk melihat skor siswa.'); }
+    function hasilGagal(kode) {
+      tampilPesanHasil(kode === 'permission-denied'
+        ? 'Akun Google ini tidak diizinkan melihat hasil. Pakai akun guru yang ada di aturan Firestore.'
+        : 'Hasil gagal dimuat: ' + kode);
+    }
+    function terapkanHasil(list) {
+      semuaHasil = list;
+      document.getElementById('hasil-pesan').classList.add('hidden');
+      document.getElementById('hasil-isi').classList.remove('hidden');
+      const sel = document.getElementById('hasil-f-kelas');
+      const lama = sel.value;
+      const kelas = [...new Set(list.map(r => r.kelas).filter(Boolean))].sort();
+      sel.innerHTML = '<option value="">Semua kelas</option>' + kelas.map(k => `<option value="${aman(k)}">${aman(k)}</option>`).join('');
+      if (kelas.includes(lama)) sel.value = lama;
+      renderHasil();
+    }
+    const waktuHasil = r => (r.waktu && r.waktu.toDate ? r.waktu.toDate() : null);
+    function hasilTersaring() {
+      const fk = nilai('hasil-f-kelas'), fm = nilai('hasil-f-mapel'), cari = nilai('hasil-f-cari').trim().toLowerCase();
+      return semuaHasil.filter(r => (!fk || r.kelas === fk) && (!fm || r.mapel === fm) && (!cari || String(r.nama || '').toLowerCase().includes(cari)));
+    }
+    function renderHasil() {
+      const rows = hasilTersaring();
+      const siswa = new Set(rows.map(r => String(r.nama || '').toLowerCase() + '|' + r.kelas));
+      const rata = rows.length ? Math.round(rows.reduce((a, r) => a + (r.skor || 0), 0) / rows.length) : 0;
+      const maks = rows.length ? Math.max(...rows.map(r => r.skor || 0)) : 0;
+      document.getElementById('hasil-ringkas').textContent =
+        `${rows.length} pengerjaan • ${siswa.size} siswa • rata-rata ${rata} • tertinggi ${maks}`;
+      document.getElementById('hasil-tbody').innerHTML = rows.length ? rows.map(r => {
+        const w = waktuHasil(r);
+        const warna = r.skor >= 80 ? 'bg-tosca-100 text-tosca-800' : r.skor >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700';
+        return `<tr>
+          <td class="px-3 py-2 whitespace-nowrap text-slate-500">${w ? aman(w.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })) : '...'}</td>
+          <td class="px-3 py-2 font-bold text-slate-800">${aman(r.nama)}</td>
+          <td class="px-3 py-2">${aman(r.kelas)}</td>
+          <td class="px-3 py-2">${aman(r.mapel)}</td>
+          <td class="px-3 py-2 text-slate-500">${aman(r.topik)}</td>
+          <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-md font-extrabold ${warna}">${Number(r.skor) || 0}</span></td>
+          <td class="px-3 py-2 text-center">${Number(r.benar) || 0}/${Number(r.total) || 0}</td>
+          <td class="px-3 py-2 text-right"><button type="button" onclick="hapusHasilById('${aman(r.id)}')" title="Hapus" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash-can"></i></button></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="8" class="px-3 py-6 text-center text-slate-500">Belum ada hasil yang cocok.</td></tr>';
+    }
+    function hapusHasilById(id) {
+      showConfirmModal({
+        title: 'Hapus hasil ini?', message: 'Catatan skor siswa ini akan dihapus dari Firebase.', okText: 'Hapus',
+        onConfirm: async () => { try { await window.fb.hapusHasil(id); } catch (e) { showToast('Gagal menghapus: ' + (e.code || e.message), 'error'); } }
+      });
+    }
+    function eksporHasilCSV() {
+      const rows = hasilTersaring();
+      if (!rows.length) return showToast('Tidak ada data untuk diekspor.', 'warning');
+      const sel = v => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+      const kepala = ['Waktu', 'Nama', 'Kelas', 'Mapel', 'Topik', 'Skor', 'Benar', 'Salah', 'Kosong', 'Total'];
+      const baris = rows.map(r => {
+        const w = waktuHasil(r);
+        return [w ? w.toLocaleString('id-ID') : '', r.nama, r.kelas, r.mapel, r.topik, r.skor, r.benar, r.salah, r.kosong, r.total].map(sel).join(',');
+      });
+      const blob = new Blob(['﻿' + [kepala.map(sel).join(',')].concat(baris).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hasil-latihan-siswa.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, addDoc, getDocs, writeBatch, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyDHIZCawFid2WOMEexN9QqsV4deHm_EVVc",
+      authDomain: "tka-pintar.firebaseapp.com",
+      projectId: "tka-pintar",
+      storageBucket: "tka-pintar.firebasestorage.app",
+      messagingSenderId: "421589652994",
+      appId: "1:421589652994:web:5b129d10a64a10b8a7791b"
+    });
+    const auth = getAuth(app), db = getFirestore(app);
+
+    // jalankan setelah halaman siap (fungsi tampilan ada di skrip biasa)
+    const jalan = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+    const bersih = o => JSON.parse(JSON.stringify(o));
+    const potong = (arr, n) => { const h = []; for (let i = 0; i < arr.length; i += n) h.push(arr.slice(i, i + n)); return h; };
+
+    let anon = null;
+    const masukAnonim = () => (anon = signInAnonymously(auth).catch(e => { anon = null; throw e; }));
+
+    window.fb = {
+      simpan: data => setDoc(doc(db, 'materi', data.id), data),
+      hapus: id => deleteDoc(doc(db, 'materi', id)),
+
+      // bank soal
+      tulisSoal: async daftar => {
+        for (const bagian of potong(daftar, 50)) {
+          const b = writeBatch(db);
+          bagian.forEach(q => b.set(doc(db, 'soal', String(q.id)), bersih(q)));
+          await b.commit();
+        }
+      },
+      hapusSoal: id => deleteDoc(doc(db, 'soal', id)),
+      gantiSoal: async daftar => {
+        await window.fb.tulisSoal(daftar);
+        const baru = new Set(daftar.map(q => String(q.id)));
+        const lebih = (await getDocs(collection(db, 'soal'))).docs.filter(d => !baru.has(d.id));
+        for (const bagian of potong(lebih, 50)) {
+          const b = writeBatch(db);
+          bagian.forEach(d => b.delete(d.ref));
+          await b.commit();
+        }
+      },
+
+      // hasil siswa
+      simpanHasil: async data => {
+        if (!auth.currentUser) await (anon || masukAnonim());
+        return addDoc(collection(db, 'hasil'), { ...data, uid: auth.currentUser.uid, waktu: serverTimestamp() });
+      },
+      hapusHasil: id => deleteDoc(doc(db, 'hasil', id))
+    };
+
+    // login guru (Google) — siswa otomatis masuk anonim
+    const guruMasuk = () => auth.currentUser && !auth.currentUser.isAnonymous;
+    document.querySelectorAll('[data-fb-login]').forEach(t => {
+      t.onclick = () => (guruMasuk() ? signOut(auth) : signInWithPopup(auth, new GoogleAuthProvider()))
+        .catch(e => showToast('Gagal masuk: ' + e.code, 'error'));
+    });
+
+    let hentikanHasil = null;
+    onAuthStateChanged(auth, u => {
+      const guru = !!u && !u.isAnonymous;
+      document.querySelectorAll('[data-fb-login]').forEach(t => t.textContent = guru ? 'Keluar' : 'Masuk dengan Google');
+      document.querySelectorAll('[data-fb-status]').forEach(s => s.textContent = guru ? 'Masuk sebagai ' + u.email : 'Belum masuk');
+      if (!u) masukAnonim().catch(e => console.warn('Login anonim gagal (aktifkan Anonymous di Firebase Authentication):', e.code));
+      if (hentikanHasil) { hentikanHasil(); hentikanHasil = null; }
+      if (!guru) { jalan(() => hasilBelumLogin()); return; }
+      hentikanHasil = onSnapshot(
+        query(collection(db, 'hasil'), orderBy('waktu', 'desc'), limit(1000)),
+        s => jalan(() => terapkanHasil(s.docs.map(d => ({ id: d.id, ...d.data() })))),
+        e => jalan(() => hasilGagal(e.code))
+      );
+    });
+
+    // soal terbaru otomatis tampil di semua perangkat
+    onSnapshot(collection(db, 'soal'),
+      s => jalan(() => terapkanSoalOnline(s.docs.map(d => d.data()))),
+      e => jalan(() => soalGagal(e.code)));
+
+    // materi terbaru otomatis tampil di semua perangkat
+    onSnapshot(collection(db, 'materi'), hasil => {
+      materiGuru = hasil.docs.map(d => d.data()).sort((a, b) => a.id.localeCompare(b.id));
+      tulisMateri();
+      pasangMateri();
+    }, e => showToast('Materi online gagal dimuat: ' + e.code, 'error'));
   </script>
 </body>
 </html>
